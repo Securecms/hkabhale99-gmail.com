@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | NOC</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/NOCDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    <nav>
+      <div class="sidebar-button">
+        <i class='bx bx-menu sidebarBtn'></i>
+        <span class="dashboard">Dashboard</span>
+      </div>
+      <div class="search-box">
+           
+      </div>
+      <div class="profile-details">
+        {% load static %}
+        <img src="{% static 'Image/logo.png' %}" alt="">
+        <span class="admin_name">NOC User</span>
+        
+      </div>
+    </nav>
+  </section>
+    <div class="home-content">
+      <div class="overview-boxes">
+            <div class="box">
+              <div class="right-side">
+                <div class="box-topic">Total Customers</div>
+                <div class="number" style="color:green;font-size:20px;">5</div>
+                <div class="indicator">
+                
+                  
+                </div>
+              </div>
+              <i class='bx bx-user-alt user'></i>
+            </div>
+            <div class="box">
+              <div class="right-side">
+                <div class="box-topic" >Total Sites Added</div>
+                <div class="number" style="color:green;font-size:20px;">40</div>
+                <div class="indicator">
+                  
+                </div>
+              </div>
+              
+            </div>
+            <div class="box">
+              <div class="right-side">
+                <div class="box-topic" >Remaining Sites</div>
+                <div class="number" style="color:green;font-size:20px;">5</div>
+                <div class="indicator">
+                  
+                </div>
+              </div>
+              
+            </div>
+      </div>
+    </div>  
+
+  <script>
+   let sidebar = document.querySelector(".sidebar");
+let sidebarBtn = document.querySelector(".sidebarBtn");
+sidebarBtn.onclick = function() {
+  sidebar.classList.toggle("active");
+  if(sidebar.classList.contains("active")){
+  sidebarBtn.classList.replace("bx-menu" ,"bx-menu-alt-right");
+}else
+  sidebarBtn.classList.replace("bx-menu-alt-right", "bx-menu");
+}
+ </script>
+
+</body>
+</html>
+

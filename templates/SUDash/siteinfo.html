@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Super User</title>
+    {% load static %}
+     <!-- bootstrap CDN link-->
+     <script src="https://code.jquery.com/jquery-2.2.4.js" integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/SUDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">View Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/send-command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+                <li>
+          <a href="/generate-reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'super-user-header.html' with page_title="Super User" %}
+    {% endblock %}
+  </section>
+    
+  
+  <div class="container-fluid position-absolute " style="left:32%;width:55%;top:23%;height:70%;overflow:scroll;">
+    <div class="row">
+      <div class="col-12">
+
+        <!--table to view admin-->
+        <table class="table table-striped table-hover table-light" id="table_id" style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;">
+          <thead class="thead-dark " style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;">
+            <tr>
+              <th scope="col">SITE INFO</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          
+          <tbody id="table_body">
+          <tr class="table_row">
+            <td class="td font-weight-bold">Customer ID</td>
+            <td class="td">{{site_view_key.CUSTID}}</td>
+          </tr>
+          
+          <tr class="table_row">
+            <td class="td font-weight-bold">Panel ID</td>
+            <td class="td">{{site_view_key.Panel_ID}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Site Name</td>
+            <td class="td">{{site_view_key.Site_Name}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Router Model</td>
+            <td class="td">{{site_view_key.Router_Model}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Router SIM No</td>
+            <td class="td">{{site_view_key.Router_SIM_No}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Router Mobile No</td>
+            <td class="td">{{site_view_key.Router_Mobile_No}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Panel Model</td>
+            <td class="td">{{site_view_key.Panel_Model}}</td>
+          </tr>
+          
+          <tr class="table_row">
+            <td class="td font-weight-bold">DVR Brand</td>
+            <td class="td">{{site_view_key.DVR_Brand}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">DVR IP</td>
+            <td class="td">{{site_view_key.DVR_IP}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">DVR Username</td>
+            <td class="td">{{site_view_key.DVR_username}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">DVR Password</td>
+            <td class="td">{{site_view_key.DVR_password}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Surveillance No</td>
+            <td class="td">{{site_view_key.Surveillance_no}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Branch Manager No</td>
+            <td class="td">{{site_view_key.BM_no}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Local Police Station</td>
+            <td class="td">{{site_view_key.Local_Police_Station_no}}</td>
+          </tr>
+
+          <tr class="table_row">
+            <td class="td font-weight-bold">Security Guard</td>
+            <td class="td">{{site_view_key.Guard_no}}</td>
+          </tr>
+          </tbody>
+          
+
+        </table>
+      
+      </div>
+    </div>
+  </div>
+
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+</body>
+</html>
+

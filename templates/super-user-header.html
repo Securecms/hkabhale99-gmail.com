@@ -1,0 +1,141 @@
+<nav>
+    <div class="sidebar-button">
+        <i class='bx bx-menu sidebarBtn'></i>
+        <span class="dashboard">Dashboard</span>
+    </div>
+    <div class="search-box">
+
+
+    </div>
+    <div class="me-3 notificationMainContainer">
+        <i class="fa fa-bell-o bellIcon" onclick="showNotification()"></i>
+        <div class="notificationContainer">
+            <ul class="itemList">
+            </ul>
+            <a href="/view-alerts/">See all notifications</a>
+        </div>
+    </div>
+    <div class="profile-details">
+        {% load static %}
+        <img src="{% static 'Image/logo.png' %}" alt="">
+        <span class="admin_name">{{ page_title }}</span>
+
+    </div>
+</nav>
+
+<script>
+    function closeAlertStatus(alerts) {
+        // Iterate through each alert and call API to close status
+        alerts.forEach(alert => {
+            console.log("alert_id",alert.id);
+            const closeAlertReq = new XMLHttpRequest();
+            closeAlertReq.open('GET', `/update-alert/${alert.id}/`, true);
+            closeAlertReq.onload = function() {
+                if (closeAlertReq.status >= 200 && closeAlertReq.status < 400) {
+                    console.log('Alert status closed successfully');
+                } else {
+                    console.error('Request failed with status', closeAlertReq.status);
+                }
+            };
+            closeAlertReq.send();
+        });
+    }
+    function showNotification() {
+        sessionStorage.setItem('notify',false)
+        let bellIcon = document.querySelector('.bellIcon')
+        if (sessionStorage.getItem('notify') === 'false') 
+            {
+                console.log("notify is false");
+                bellIcon.classList.remove('bellIcon-active')
+            }
+        console.log('flow is here');
+        let notificationContainer = document.querySelector(".notificationContainer")
+        notificationContainer.classList.toggle("notification")
+
+        const jsqre = new XMLHttpRequest();
+        jsqre.open('GET', '/alert-notify/', true);
+
+        // When the request gets loaded.
+        jsqre.onload = function() {
+            if (jsqre.status >= 200 && jsqre.status < 400) {
+                const repo1 = JSON.parse(jsqre.responseText);
+                console.log('flow is here again', repo1);
+                let itemList = document.querySelector(".itemList")
+                itemList.innerHTML = '';
+
+                // Loop through each item in the data array
+                for (let i = 0; i < repo1.length; i++) {
+                    // Create a new list item element
+                    const listItem = document.createElement('li');
+                    // Set the inner text of the list item to the Admin_name of the current data item
+                    listItem.textContent = repo1[i].site_name +' | '+ repo1[i].alert_name; // Corrected from repo1.CUSTID_alert
+                    // Append the list item to the itemList
+                    listItem.addEventListener("click", () => {
+                        window.location.href = `/view-alerts/`; // Corrected from repo1.alert_name
+                        // saveCustomerId(data[i].Customer_id,data[i].Admin_name);
+                    });
+                    itemList.appendChild(listItem);
+                    // Call function to close status after rendering notifications
+                    closeAlertStatus(repo1);
+                }
+            } else {
+                console.error('Request failed with status', jsqre.status);
+            }
+        };
+        // Send the request
+        jsqre.send();
+    }
+</script>
+
+
+<script>
+    function connect() {
+        var audio = new Audio("{% static 'audio/Beep.mp3' %}");
+        let bellIcon = document.querySelector('.bellIcon')
+        let arr = []
+        //const chatSocket = new WebSocket('ws://' + window.location.host + '/ws/alerts/');
+        const chatSocket = new WebSocket('ws://192.168.1.2:92/ws/alerts/');
+        console.log(chatSocket, "header.html")
+        // on socket open
+        chatSocket.onopen = function (e) {
+            console.log('Socket successfully connected.');
+        };
+        // on socket close
+        chatSocket.onclose = function (e) {
+            console.log('WebSocket connection closed:', e.code, e.reason);
+        };
+        // on receiving message on group
+        chatSocket.onmessage = function (e) {
+            const data = JSON.parse(e.data);
+            console.log("data",data)
+            arr?.push(data)
+            // displayMessage(arr);
+            if (data)
+            {
+                console.log('data is here');
+                sessionStorage.setItem('notify',true)
+                console.log("notify value ",sessionStorage.getItem('notify'));
+                bellIcon.classList.add('bellIcon-active')
+                audio.play(); // Play the beep sound
+                setTimeout(function() {
+                audio.pause();
+                audio.currentTime = 0;
+            }, 40000);
+            }
+            const message = data.message;
+            // Call the setMessage function to add the new li element
+            console.log('message', data);
+        };
+
+        if (sessionStorage.getItem('notify')=='true') 
+            {
+                console.log("notify is ",sessionStorage.getItem('notify'));
+                bellIcon.classList.add('bellIcon-active')
+            }
+
+        
+    }
+    
+    // Call the connect function to initiate the WebSocket connection
+    connect();
+</script>

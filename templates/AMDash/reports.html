@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Admin</title>
+    {% load static %}
+    <!-- bootstrap CDN link-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/AMDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-noc/">
+            <i class='bx bx-user' ></i>
+            <span class="links_name">Create NOC</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-customer/">
+            <i class="fa fa-users"></i>
+            <span class="links_name">Create Customer</span>
+          </a>
+        </li>
+        <li>
+          <a href="/command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+        <li>
+          <a href="/reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'header.html' with page_title="Admin" %}
+    {% endblock %}
+  </section>
+
+
+  <div class="container-fluid overflow-hidden position-absolute top-5" style="left:20%;width:80%;top:15%;">
+  <div class="row">
+  <div class="col-lg-1">
+    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#monthlyreport">
+      Monthly
+    </button>
+    <!--Modal to add user (Changes required)-->
+    <div class="modal fade" id="monthlyreport" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content">
+              
+              <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLongTitle">Generate Report</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                  </button>
+              </div>
+              <div class="modal-body">
+
+                <form action="/month_report_excel/" method="POST" autocomplete="off">
+                {% csrf_token %}
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="panel_id">Panel ID:</label>
+                    <input type="text" class="form-control" id="panel_id" placeholder="000xxx --no space--" required name="panel_id">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="month">Month:</label>
+                    <select id="month" class="form-control" name="month" required>
+                      <option selected>Choose...</option>
+                      <option>January</option>
+                      <option>February</option>
+                      <option>March</option>
+                      <option>April</option>
+                      <option>May</option>
+                      <option>June</option>
+                      <option>July</option>
+                      <option>August</option>
+                      <option>September</option>
+                      <option>October</option>
+                      <option>November</option>
+                      <option>December</option>
+                    </select>
+                  </div>
+               </div>
+               <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="year">Year:</label>
+                  <input type="number" class="form-control" min="2008" name="year" id="year" max="3000" step="1" required value="2021" />
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="status">Status:</label>
+                  <select id="status" class="form-control" name="status" required>
+                    <option selected>Choose...</option>
+                    <option>open</option>
+                    <option>close</option>
+                    <option>both</option>
+                    </select>
+                  </div>
+                </div>
+               <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-warning">Generate Report</button>
+               </div>
+             </form>
+          </div>
+        </div>
+      </div>
+  </div>
+  </div>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <div class="col-lg-1">
+    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#customreport">
+      Custom
+    </button>
+        <!--Modal to add user (Changes required)-->
+        <div class="modal fade" id="customreport" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                  
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="exampleModalLongTitle">Generate Report</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body">
+    
+                    <form action="/custom_report_excel/" method="POST" autocomplete="off">
+                    {% csrf_token %}
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="panel_id">Panel ID:</label>
+                        <input type="text" class="form-control" id="panel_id" placeholder="000xxx --no space--" required name="panel_id">
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="status">Status:</label>
+                        <select id="status" class="form-control" name="status" required>
+                        <option selected>Choose...</option>
+                        <option>open</option>
+                        <option>close</option>
+                        <option>both</option>
+                        </select>
+                      </div>
+                   </div>
+
+                   <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="from_date">From:</label>
+                      <input type="date" class="form-control" id="from_date" required name="from_date">
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="to_date">To:</label>
+                      <input type="date" class="form-control" id="to_date" required name="to_date">
+                    </div>
+                 </div>
+
+                   <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-warning">Generate Report</button>
+                   </div>
+                 </form>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <div class="col-lg-4">
+    <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#allcustomreport">
+      All-custom
+    </button>
+        <!--Modal to add user (Changes required)-->
+        <div class="modal fade" id="allcustomreport" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                  
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="exampleModalLongTitle">Generate Report</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body">
+    
+                    <form action="/all_custom_report_excel/" method="POST" autocomplete="off">
+                    {% csrf_token %}
+                    <div class="form-row">
+                      <div class="form-group col-md-12">
+                        <label for="status">Status:</label>
+                        <select id="status" class="form-control" name="status" required>
+                        <option selected>Choose...</option>
+                        <option>open</option>
+                        <option>close</option>
+                        <option>both</option>
+                        </select>
+                      </div>
+                   </div>
+
+                   <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="from_date">From:</label>
+                      <input type="date" class="form-control" id="from_date" required name="from_date">
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="to_date">To:</label>
+                      <input type="date" class="form-control" id="to_date" required name="to_date">
+                    </div>
+                 </div>
+
+                   <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-warning">Generate Report</button>
+                   </div>
+                 </form>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  {% if messages %}
+  {% for message in messages %}
+  <div class="col-4">  
+  <div class="alert alert-{{message.tags}} alert-dismissible fade show" id="alertbox" role="alert">
+    <strong>{{message}}</strong>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+</div>
+</div>
+{% endfor %} 
+{% endif %} 
+  </div>
+  </div>
+  </div>
+
+
+
+    <div class="container-fluid position-absolute " style="left:20%;width:78%;top:27%;height:70%;overflow:hidden;">
+    <div class="row">
+      <div class=col-12>
+
+<canvas id="myChart" width="300" height="100"></canvas>
+<script>
+var ctx = document.getElementById('myChart').getContext('2d');
+var myChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ["Today's Alerts","Today's Critical Alerts","Today's Non-Critical Alerts",'Open Alerts', 'Closed Alerts','Last Week Alerts','Last Week Critical Alerts', 'Last Week Non-Critical Alerts'],
+        datasets: [{
+            label: '# of Votes',
+            data: [{{today_alert}},{{critical_today_alert}},{{non_critical_today}},{{open_obj}}, {{close_obj}}, {{total_alerts_weekly}},{{critical_weekly_alert}},{{non_critical_weekly}}],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+       
+      </div>
+    </div>
+    </div>
+
+    <script>
+      var message_ele = document.getElementById("alertbox");
+    
+      setTimeout(function(){ 
+         message_ele.style.display = "none"; 
+      }, 4000);
+    </script>  
+
+<!--
+<script>
+  function search(){
+    let panel_input = document.getElementById('panel_id_input').value.toUpperCase();
+    let month_input = document.getElementById('month_input').value.toUpperCase();
+    let status_input = document.getElementById('status_input').value.toUpperCase();
+    let Table = document.getElementById('table_id');
+    let tr = Table.getElementsByTagName('tr');
+
+    for(var i=1; i<=tr.length; i++){
+      let td = tr[i].getElementsByTagName('td')[0];
+      if(td){
+        let td_value = td.textContent || td.innerHTML;
+        if(td_value.toUpperCase().indexOf(panel_input) > -1){
+          tr[i].style.display = "";
+        }else {
+          tr[i].style.display = "none";
+        }
+      }
+    }
+  }
+
+  function month_search(){
+    let month_input = document.getElementById('month_input').value.toUpperCase();
+    let Table = document.getElementById('table_id');
+    let tr = Table.getElementsByTagName('tr');
+    for(var i=1; i<=tr.length; i++){
+      let td = tr[i].getElementsByTagName('td')[14];
+      if(td){
+        let td_value = td.textContent || td.innerHTML;
+        if(td_value.toUpperCase().indexOf(month_input) > -1){
+          tr[i].style.display = "";
+        }else {
+          tr[i].style.display = "none";
+        }
+      }
+    }
+  }
+
+  function status_search(){
+    let status_input = document.getElementById('status_input').value.toUpperCase();
+    let Table = document.getElementById('table_id');
+    let tr = Table.getElementsByTagName('tr');
+    for(var i=1; i<=tr.length; i++){
+      let td = tr[i].getElementsByTagName('td')[5];
+      if(td){
+        let td_value = td.textContent || td.innerHTML;
+        if(td_value.toUpperCase().indexOf(status_input) > -1){
+          tr[i].style.display = "";
+        }else {
+          tr[i].style.display = "none";
+        }
+      }
+    }
+  }
+
+</script>
+-->
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+</body>
+</html>
+

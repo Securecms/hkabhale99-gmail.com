@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Super User</title>
+    {% load static %}
+    <!-- bootstrap CDN link-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/SUDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">View Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/send-command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+                <li>
+          <a href="/generate-reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'super-user-header.html' with page_title="Super User" %}
+    {% endblock %}
+  </section>
+
+  <div class="container-fluid overflow-hidden position-absolute top-5" style="left:20%;width:77%;top:15%;">
+    <div class="row">
+      <div class="col-sm-4">
+        <div class="card" style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;height:100px;">
+          <div class="card-body p-2">
+            <h5 class="card-title">Total Sites</h5>
+          
+          <div><p style="color:green;font-size:35px;text-align:justify;">{{total_site}}</p></div>
+        </div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="card" style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;height:100px;">
+          <div class="card-body p-2">
+            <h5 class="card-title">Open Alerts</h5>
+          
+          <div><p style="color:green;font-size:35px;text-align:justify;">{{total_open_alert}}</p></div>
+        </div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="card" style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;height:100px;">
+          <div class="card-body p-2">
+            <h5 class="card-title">Closed Alerts</h5>
+          
+          <div><p style="color:green;font-size:35px;text-align:justify;">{{total_close_alert}}</p></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container-fluid overflow-hidden position-absolute" style="right:6%;width:auto;top:34%;">
+    <div class="row">
+      <div class="col">
+  <div style="width:350px">       
+  <canvas id="myChart" width="60" height="40"></canvas>
+  </div>
+  <script>
+  const ctx = document.getElementById('myChart').getContext('2d');
+  const myChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+          labels: ['Total Sites', 'Open Alerts', 'Closed Alerts'],
+          datasets: [{
+              label: '# of Votes',
+              data: [{{total_site}}, {{total_open_alert}}, {{total_close_alert}}],
+              backgroundColor: [
+                  'rgba(255, 99, 132, 0.2)',
+                  'rgba(54, 162, 235, 0.2)',
+                  'rgba(255, 206, 86, 0.2)',
+                  'rgba(75, 192, 192, 0.2)',
+                  'rgba(153, 102, 255, 0.2)',
+                  'rgba(255, 159, 64, 0.2)'
+              ],
+              borderColor: [
+                  'rgba(255, 99, 132, 1)',
+                  'rgba(54, 162, 235, 1)',
+                  'rgba(255, 206, 86, 1)',
+                  'rgba(75, 192, 192, 1)',
+                  'rgba(153, 102, 255, 1)',
+                  'rgba(255, 159, 64, 1)'
+              ],
+              borderWidth: 1
+          }]
+      },
+      options: {
+          scales: {
+              y: {
+                  beginAtZero: true
+              }
+          }
+      }
+  });
+  </script>
+    </div>
+    </div>
+    </div>
+  
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  
+</body>
+</html>
+

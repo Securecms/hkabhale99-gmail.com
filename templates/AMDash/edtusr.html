@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Admin</title>
+    {% load static %}
+    <!-- bootstrap CDN link-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/AMDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-noc/">
+            <i class='bx bx-user' ></i>
+            <span class="links_name">Create NOC</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-customer/">
+            <i class="fa fa-users"></i>
+            <span class="links_name">Create Customer</span>
+          </a>
+        </li>
+        <li>
+          <a href="/command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+        <li>
+          <a href="/reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'header.html' with page_title="Admin" %}
+    {% endblock %}
+  </section>
+
+  <div class="container-fluid position-absolute" style="left:20%;width:77%;top:20%;height:60%;">
+    <div class="row">
+      <div class="col">
+        <h3><strong>Edit User</strong></h3>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="container-fluid position-absolute" style="left:20%;width:77%;top:30%;">
+    
+    <form action="/updt-user/{{usr_edt_key.id}}" method="POST" autocomplete="off">
+    {% csrf_token %}  
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="f_name">First Name</label>
+          <input type="text" class="form-control" id="f_name" value="{{usr_edt_key.f_name}}" name="first_name">
+        </div>
+        <div class="form-group col-md-6">
+          <label for="l_name">Last Name</label>
+          <input type="text" class="form-control" id="l_name" value="{{usr_edt_key.l_name}}" name="last_name">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="u_name">Username</label>
+          <input type="text" class="form-control" id="u_name" value="{{usr_edt_key.user_name}}" name="user_name">
+        </div>
+        <div class="form-group col-md-6">
+          <label for="u_password">Password</label>
+          <input type="text" class="form-control" id="u_password" value="{{usr_edt_key.user_pwd}}" name="u_passwd">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="role">Role</label>
+            <select id="role" class="form-control" name="role">
+              <option selected>{{usr_edt_key.Role}}</option>
+              <option>Super User</option>
+              <option>User</option>
+            </select>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="status">Status</label>
+          <select id="status" class="form-control" name="status" required>
+          <option selected>{{usr_edt_key.status}}</option>
+          <option>active</option>
+          <option>inactive</option>
+          </select>
+        </div>
+      </div>
+
+        <div class="form-group col-md-6 position-relative">
+          <button type="submit" class="btn btn-primary position-absolute" style="top:45%;left:0%;">Update User</button>
+        </div>
+      </div>
+    </form>  
+    
+  </div>
+
+
+  </body>
+  </html>

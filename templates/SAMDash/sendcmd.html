@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Super Admin</title>
+    {% load static %}
+
+     <!-- bootstrap CDN link-->
+     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--custom css file-->
+    <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/SAMDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-User/">
+            <i class='bx bx-user' ></i>
+            <span class="links_name">Create Admin</span>
+          </a>
+        </li>
+        <li>
+          <a href="/View-Sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/Send-Cmd/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        
+        
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    <nav>
+      <div class="sidebar-button">
+        <i class='bx bx-menu sidebarBtn'></i>
+        <span class="dashboard">Dashboard</span>
+      </div>
+      <div class="search-box">
+        
+        
+      </div>
+      <div class="profile-details">
+        {% load static %}
+        <img src="{% static 'Image/logo.png' %}" alt="">
+        <span class="admin_name">Super Admin</span>
+        
+      </div>
+    </nav>
+  </section>
+
+  </body>
+  </html>

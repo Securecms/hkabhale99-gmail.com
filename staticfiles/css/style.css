@@ -1,0 +1,47 @@
+#login-bg-div{
+    position: static;
+    height: 100%;
+    width: 100%;
+    padding-top:0%;
+    margin-top: 0%;
+    top:0%;
+    left:0%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+#login-bg-image{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    left:0%;
+    top:0%;
+
+}
+
+#test{
+    background-color: rgb(145, 252, 73);
+}
+
+#error-bg-div{
+    position: static;
+    height: 100%;
+    width: 100%;
+    padding-top:0%;
+    margin-top: 0%;
+    top:0%;
+    left:0%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+#error-bg-image{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    left:0%;
+    top:0%;
+
+}

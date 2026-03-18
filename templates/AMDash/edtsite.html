@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | Admin</title>
+    {% load static %}
+    <!-- bootstrap CDN link-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/AMDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/alerts/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/sites/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-noc/">
+            <i class='bx bx-user' ></i>
+            <span class="links_name">Create NOC</span>
+          </a>
+        </li>
+        <li>
+          <a href="/create-customer/">
+            <i class="fa fa-users"></i>
+            <span class="links_name">Create Customer</span>
+          </a>
+        </li>
+        <li>
+          <a href="/command/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+        <li>
+          <a href="/reports">
+            <i class='bx bx-pie-chart-alt-2' ></i>
+            <span class="links_name">Generate Reports</span>
+          </a>
+        </li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'header.html' with page_title="Admin" %}
+    {% endblock %}
+  </section>
+
+  <div class="container-fluid position-absolute" style="left:20%;width:77%;top:20%;height:60%;">
+    <div class="row">
+      <div class="col">
+        <h3><strong>Edit Site</strong></h3>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="container position-absolute" style="left:20%;width:77%;top:30%;">
+    
+    <form action="/updt-site/{{site_edt_key.id}}" method="POST" autocomplete="off">
+    {% csrf_token %}  
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="cust_id">Customer ID</label>
+          <input type="text" class="form-control" id="cust_id" value="{{site_edt_key.CUSTID}}" readonly name="cust_id">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="cust_name">Customer Name</label>
+          <input type="text" class="form-control" id="cust_name" value="{{site_edt_key.CUST_NAME}}" readonly name="cust_name">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="phase">Phase</label>
+            <select id="phase" class="form-control" name="phase" required>
+                <option selected>{{site_edt_key.Phase}}</option>
+                <option>Phase 1</option>
+                <option>Phase 2</option>
+                <option>Phase 3</option>
+                <option>Phase 4</option>
+                <option>Phase 5</option>
+                <option>Phase 6</option>
+                <option>Phase 7</option>
+                <option>Phase 8</option>
+                <option>Phase 9</option>
+                <option>Phase 10</option>
+              </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="site_type">Site Type</label>
+          <select id="site_type" class="form-control" name="site_type" required>
+            <option selected>{{site_edt_key.Site_Type}}</option>
+            <option>Bank</option>
+            <option>NBFC</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group col-md-4">
+          <label for="b_name">Bank/NBFC Name</label>
+          <input type="text" class="form-control" id="b_name" value="{{site_edt_key.Bank_NBFC_Name}}" name="b_name">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="site_name">Site Name</label>
+            <input type="text" class="form-control" id="site_name" value="{{site_edt_key.Site_Name}}" name="site_name">
+          </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label for="a_id_1">ATM ID-1</label>
+          <input type="text" class="form-control" id="a_id_1" placeholder="Enter ATM ID if any" value="{{site_edt_key.ATMID_1}}" name="a_id_1">
+        </div>
+        <div class="form-group col-md-3">
+            <label for="a_id_2">ATM ID-2</label>
+            <input type="text" class="form-control" id="a_id_2" placeholder="Enter ATM ID if any" value="{{site_edt_key.ATMID_2}}" name="a_id_2">
+          </div>
+          <div class="form-group col-md-3">
+            <label for="a_id_3">ATM ID-3</label>
+            <input type="text" class="form-control" id="a_id_3" placeholder="Enter ATM ID if any" value="{{site_edt_key.ATMID_3}}" name="a_id_3">
+          </div>
+          <div class="form-group col-md-3">
+            <label for="a_id_4">ATM ID-4</label>
+            <input type="text" class="form-control" id="a_id_4" placeholder="Enter ATM ID if any" value="{{site_edt_key.ATMID_4}}" name="a_id_4">
+          </div>
+      </div>
+
+      <div class="form-row">
+          <div class="form-group col-md-4">
+            <label for="site_state">Site State</label>
+            <input type="text" class="form-control" id="site_state" value="{{site_edt_key.Site_State}}" name="site_state">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="site_city">Site City</label>
+            <input type="text" class="form-control" id="site_city" value="{{site_edt_key.Site_City}}" name="site_city">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="site_address">Site Address</label>
+            <input type="text" class="form-control" id="site_address" value="{{site_edt_key.Site_Address}}" name="site_address">
+          </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="install_date">Installation Date</label>
+          <input type="text" class="form-control" id="install_date" value="{{site_edt_key.Site_installation_date}}" name="install_date">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="site_image_date">Site Image Received on</label>
+          <input type="text" class="form-control" id="site_image_date" value="{{site_edt_key.Site_image_date}}" name="site_image_date">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="live_date">Site Live Date</label>
+          <input type="text" class="form-control" id="live_date" value="{{site_edt_key.Site_live_date}}" name="live_date">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="router_model">Router Model</label>
+          <select id="router_model" class="form-control" name="router_model" required>
+            <option selected>{{site_edt_key.Router_Model}}</option>
+            <option>Maipu</option>
+            <option>Credo</option>
+            <option>Techroute</option>
+            <option>Secureye</option>
+            <option>Gigatek</option>
+            <option>Tenda</option>
+            <option>Maestro</option>
+            <option>D-link</option>
+            <option>Cisco</option>
+            <option>Synology</option>
+            <option>Netgear</option>
+            <option>Linksys</option>
+          </select>        </div>
+        <div class="form-group col-md-4">
+          <label for="router_ip">Router IP</label>
+          <input type="text" class="form-control" id="router_ip" value="{{site_edt_key.Router_IP}}" name="router_ip">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="router_sim_comp">Router SIM Company</label>
+          <input type="text" class="form-control" id="router_sim_comp" value="{{site_edt_key.Router_SIM_Company}}" name="router_sim_comp">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="router_sim_no">Router SIM No.</label>
+          <input type="text" class="form-control" id="router_sim_no" value="{{site_edt_key.Router_SIM_No}}" name="router_sim_no">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="router_sim_m_no">Router SIM Mobile No.</label>
+          <input type="text" class="form-control" id="router_sim_m_no" value="{{site_edt_key.Router_Mobile_No}}" name="router_sim_m_no">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="panel_model">Panel Model</label>
+          <select id="panel_model" class="form-control" name="panel_model" required>
+            <option selected>{{site_edt_key.Panel_Model}}</option>
+            <option>rass_8zone</option>
+            <option>rass_34zone</option>
+            <option>DSC</option>
+          </select>        
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label for="panel_id">Panel ID</label>
+            <input type="text" class="form-control" id="panel_id" value="{{site_edt_key.Panel_ID}}" name="panel_id">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="panel_ip">Panel IP</label>
+            <input type="text" class="form-control" id="panel_ip" value="{{site_edt_key.Panel_IP}}" name="panel_ip">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="panel_s_no">Panel S-No.</label>
+            <input type="text" class="form-control" id="panel_s_no" value="{{site_edt_key.Panel_S_No}}" name="panel_s_no">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label for="panel_board_no">Panel Board-No.</label>
+            <input type="text" class="form-control" id="panel_board_no" value="{{site_edt_key.Panel_Board_No}}" name="panel_board_no">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="panel_rabbo_no">Panel Rabbo-No.</label>
+            <input type="text" class="form-control" id="panel_rabbo_no" value="{{site_edt_key.Panel_Rabbo_No}}" name="panel_rabbo_no">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="panel_dialer_no">Panel Dialer-No.</label>
+            <input type="text" class="form-control" id="panel_dialer_no" value="{{site_edt_key.Panel_Dialer_No}}" name="panel_dialer_no">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label for="dialer_sim_comp">Dialer SIM Company</label>
+            <input type="text" class="form-control" id="dialer_sim_comp" value="{{site_edt_key.Dialer_SIM_Company}}"  name="dialer_sim_comp">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="dialer_sim_no">Dialer SIM no.</label>
+            <input type="text" class="form-control" id="dialer_sim_no" value="{{site_edt_key.Dialer_SIM_No}}" name="dialer_sim_no">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="dialer_sim_m_no">Dialer SIM Mobile No.</label>
+            <input type="text" class="form-control" id="dialer_sim_m_no" value="{{site_edt_key.Dialer_Mobile_No}}" name="dialer_sim_m_no">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label for="dvr_brand">DVR Brand</label>
+            <select id="dvr_brand" class="form-control" name="dvr_brand" required>
+              <option selected>{{site_edt_key.DVR_Brand}}</option>
+              <option>Hikvision</option>
+              <option>Dahua</option>
+              <option>CP-Plus</option>
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label for="dvr_model">DVR Model</label>
+            <input type="text" class="form-control" id="dvr_model" value="{{site_edt_key.DVR_Model}}" name="dvr_model">
+        </div>
+        <div class="form-group col-md-4">
+            <label for="dvr_ip">DVR IP</label>
+            <input type="text" class="form-control" id="dvr_ip" value="{{site_edt_key.DVR_IP}}" required name="dvr_ip">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="dvr_username">DVR Username</label>
+          <input type="text" class="form-control" id="dvr_username" value="{{site_edt_key.DVR_username}}" name="dvr_username">
+        </div>
+        <div class="form-group col-md-4">
+          <label for="dvr_password">DVR Password</label>
+          <input type="text" class="form-control" id="dvr_password" value="{{site_edt_key.DVR_password}}" required name="dvr_password">
+        </div>
+      </div>
+    
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label for="sur_no">Surveillance Team</label>
+          <input type="text" class="form-control" id="sur_no" value="{{site_edt_key.Surveillance_no}}" name="sur_no">
+        </div>
+        <div class="form-group col-md-3">
+          <label for="bm_no">Branch Manager</label>
+          <input type="text" class="form-control" id="bm_no" value="{{site_edt_key.BM_no}}" required name="bm_no">
+        </div>
+        <div class="form-group col-md-3">
+          <label for="local_no">Local Police Station</label>
+          <input type="text" class="form-control" id="local_no" value="{{site_edt_key.Local_Police_Station_no}}" name="local_no">
+        </div>
+        <div class="form-group col-md-3">
+          <label for="sec_no">Security Guard</label>
+          <input type="text" class="form-control" id="sec_no" value="{{site_edt_key.Guard_no}}" required name="sec_no">
+        </div>
+
+      </div>
+
+       <div class="form-row">
+          <div class="form-group col-md-3">
+            <label for="sms_alerts" >SMS Alerts</label>
+            <input type="checkbox" class="form-check-input" style="margin-left: 10px;" id="sms_alerts" name="sms_alerts" {% if site_edt_key.Sms_alerts %}checked{% endif %}>
+          </div>
+
+          <div class="form-group col-md-3">
+            <label for="alert_no">Alert No.</label>
+            <input type="text"
+                  class="form-control"
+                  id="alert_no"
+                  name="alert_no"
+                  value="{{ site_edt_key.Alert_no }}">
+          </div>
+       </div>
+
+
+
+        <div class="form-group col-md-6 position-relative mb-lg-5">
+          <button type="submit" class="btn btn-primary position-absolute" style="top:45%;left:0%;">Update Site</button>
+        </div>
+      </div>
+    </form>  
+    
+  </div>
+
+
+  </body>
+  </html>

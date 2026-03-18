@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<!-- Designined by CodingLab | www.youtube.com/codinglabyt -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>CMS | User</title>
+    {% load static %}
+     <!-- bootstrap CDN link-->
+     <script src="https://code.jquery.com/jquery-2.2.4.js" integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+     <!--font awesome-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Boxicons CDN Link -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Custom Stylesheet-->
+     <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+   </head>
+<body>
+  <div class="sidebar" style="background-color: rgb(8, 21, 66);">
+    <div class="logo-details">
+      <i class='bx bxl-c-plus-plus'></i>
+      <span class="logo_name"style="font-size:15px;">CMS-Secure Venture</span>
+    </div>
+      <ul class="nav-links">
+        <li>
+          <a href="/UDash/" class="active">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/zone_status/">
+            <i class='bx bx-grid-alt' ></i>
+            <span class="links_name">Zone Status</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-alert/">
+            <i class='bx bx-list-ul' ></i>
+            <span class="links_name">View Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/view-site/">
+            <i class='bx bx-book-alt' ></i>
+            <span class="links_name">View Sites</span>
+          </a>
+        </li>
+        <li>
+          <a href="/send-cmd/">
+            <i class='bx bx-message' ></i>
+            <span class="links_name">Send Command</span>
+          </a>
+        </li>
+
+        <li>
+        <li class="log_out">
+          <a href="/logout/">
+            <i class='bx bx-log-out'></i>
+            <span class="links_name">Log out</span>
+          </a>
+        </li>
+      </ul>
+  </div>
+  <section class="home-section">
+    {% block content %}
+    {% include 'user-header.html' with page_title="User" %}
+    {% endblock %}
+  </section>
+    
+
+  <div class="container-fluid overflow-hidden position-absolute top-5" style="left:17%;width:100%;top:15%;">
+    <div class="row">
+      <div class="col-lg-6" style="padding-left:37%;" >
+          <p style="font-weight:bold;font-size:larger;">Open Alerts</p>
+      </div>
+<div class="col-lg-4">
+<div class="search-box">
+        <input type="text" id="siteFilter" placeholder="Search by site name">
+        <button class="btn btn-primary"  onclick="filterSites()">Filter</button>
+      </div>
+
+</div>
+      {% if messages %}
+      {% for message in messages %}
+      <div class="col-4">  
+        <div class="alert alert-{{message.tags}} alert-dismissible fade show" id="alertbox" role="alert">
+          <strong>{{message}}</strong>
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+      </div>
+      {% endfor %} 
+      {% endif %} 
+    </div>
+  </div>
+    
+  
+      <div class="container-fluid position-absolute " style="left:20%;width:78%;top:25%;height:70%;overflow:scroll;">
+        <div class="row">
+          <div class="col-12">
+  
+            <!--table to view admin-->
+            <table class="table table-striped table-hover table-light" id="table_id" style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;">
+              <thead style="border-radius: 12px;box-shadow:0 5px 10px rgba(0,0,0,0.1);border-radius: 12px;">
+                <tr class="text-center">
+                  <th scope="col">Panel ID</th>
+                  <th scope="col">Site Name</th>
+                  <th scope="col">Alert</th>
+                  <th scope="col">Generate Time</th>
+                  <th scope="col">Receive Time</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              
+              <tbody id="table_body">
+              <!-- {% for i in alert_view_key %} -->
+              <!-- <tr class="text-center table_row">
+                <td class="td">{{i.Panel_id}}</td>
+                <td class="td">{{i.site_name}}</td>
+                <td class="td">{{i.alert_name}}</td>
+                <td class="td">{{i.alert_gen_DandT}}</td>
+                <td class="td">{{i.alert_rec_DandT}}</td>
+                <td class="td">&nbsp;&nbsp;&nbsp;&nbsp;<a href="/Close-AlertU/{{i.id}}"><button type="button" class="btn btn-warning btn-sm btn-circle" style="border-radius:5px;"><i class="fa fa-times-circle"></i></button></a>&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" data-toggle="modal" data-target="#exampleModalLong{{i.id}}" class="btn shadow  mb-1 rounded btn-dark btn-sm btn-circle"  style="border-radius:5px;"><i class="fa fa-camera"></i></button>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/close-alert-viewU/{{i.CUSTID_alert}}"><button type="button"  class="btn shadow  mb-1 rounded btn-primary btn-sm btn-circle" style="border-radius:5px;"><i class="fa fa-exclamation-circle"></i></button></a></td>
+                </tr>
+                <div class="modal fade" id="exampleModalLong{{i.id}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">View Camera</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        <form action="/cam-viewU/{{i.id}}" id="form" method="POST" autocomplete="on">
+                          {% csrf_token %}
+
+                          <div class="form-row">
+                            <div class="form-group col-md-6">
+                              <label for="channel">Camera Channel</label>
+                              <select id="channel" class="form-control" name="channel" required>
+                                <option selected>Choose...</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option>10</option>
+                                <option>11</option>
+                                <option>12</option>
+                                <option>13</option>
+                                <option>14</option>
+                                <option>15</option>
+                                <option>16</option>
+                              </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                              <label for="stream">Select Stream</label>
+                              <select id="stream" class="form-control" name="stream" required>
+                                <option selected>Choose ..</option>
+                                <option>1</option>
+                                <option>2</option>
+                              </select>
+                            </div>
+                      </div>
+
+                      
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" id="send_cmd" class="btn btn-primary">View</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+              </tr>
+
+              {% endfor %}            -->
+              </tbody>
+              
+  
+            </table>
+          
+          </div>
+        </div>
+      </div>
+      <nav class="pagination-container">
+        <button class="pagination-button" id="prev-button" aria-label="Previous page" title="Previous page">
+          <!-- &lt; -->
+          Previous
+        </button>
+    
+        <!-- <div id="pagination-numbers">
+        
+            </div>  -->
+    
+        <button class="pagination-button" id="next-button" aria-label="Next page" title="Next page">
+          <!-- &gt; -->
+          Next
+        </button>
+      </nav>
+      <script>
+        let page_count = 1;
+        const paginatedList = document.getElementById("table_body");
+        const nextButton = document.getElementById("next-button");
+        const prevButton = document.getElementById("prev-button");
+    
+        function getData(page_count) {
+          const cust_id = sessionStorage.getItem('id');
+          const jsqre = new XMLHttpRequest();
+          const url = '/view-alert-page';
+    
+          jsqre.open('GET', url, true);
+    
+          // Set custom header for page_count
+          jsqre.setRequestHeader('X-Page-Count', page_count);
+    
+          jsqre.onload = function () {
+            if (jsqre.status >= 200 && jsqre.status < 400) {
+              if (jsqre.status === 200) {
+                // Handle successful response
+                console.log('response', jsqre.responseText)
+                if (!jsqre.responseText) {
+                  nextButton.disabled = true
+                }
+                else{
+                  nextButton.disabled = false
+                }
+                const new_data = JSON.stringify(jsqre.responseText);
+                const repo1 = JSON.parse(jsqre.responseText);
+                if (repo1.alerts.length > 99){
+                  console.log("false")
+                  nextButton.disabled = false
+                }
+                else{
+                  console.log("true")
+                  nextButton.disabled = true
+                }
+                renderTable(repo1.alerts);
+              } else {
+                // Handle error response
+                console.error('Error:', jsqre.statusText);
+              }
+            }
+          };
+    
+          jsqre.send();
+    
+        }
+    
+        nextButton.addEventListener("click", () => {
+          prevButton.disabled = false
+          page_count = page_count + 1;
+          getData(page_count)
+    
+        });
+    
+        function renderTable(data_new) {
+          //const data_new = JSON.parse(data)
+          const tableBody = document.getElementById('table_body');
+          tableBody.innerHTML = '';
+          for (let i = 0; i <= data_new?.length; i++) {
+            const row = document.createElement('tr');
+            console.log("new_data", data_new[i])
+            row.innerHTML = `
+                <td>${data_new[i].Panel_id}</td>
+               <td>${data_new[i].site_name}</td>
+           <td>${data_new[i].alert_name}</td>
+           <td class="td">${data_new[i].alert_gen_DandT}</td>
+                  <td class="td">${data_new[i].alert_rec_DandT}</td>
+                  <td class="td">&nbsp;&nbsp;&nbsp;&nbsp;<a href="/Close-AlertU/${data_new[i].id}"><button type="button"
+                        class="btn btn-warning btn-sm btn-circle" style="border-radius:5px;"><i
+                          class="fa fa-times-circle"></i></button></a>&nbsp;&nbsp;&nbsp;&nbsp;<button type="button"
+                      data-toggle="modal" data-target="#exampleModalLong${data_new[i].id}"
+                      class="btn shadow  mb-1 rounded btn-dark btn-sm btn-circle" style="border-radius:5px;"><i
+                        class="fa fa-camera"></i></button>&nbsp;&nbsp;&nbsp;&nbsp;<a
+                      href="/close-alert-viewU/${data_new[i].CUSTID_alert}"><button type="button"
+                        class="btn shadow  mb-1 rounded btn-primary btn-sm btn-circle" style="border-radius:5px;"><i
+                          class="fa fa-exclamation-circle"></i></button></a></td>
+                  <div class="modal fade" id="exampleModalLong/${data_new[i].id}" tabindex="-1" role="dialog"
+                    aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalLongTitle">View Camera</h5>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                        </div>
+                        <div class="modal-body">
+                          <form action="/cam-viewU/${data_new[i].id}" id="form" method="POST" autocomplete="on">
+                            {% csrf_token %}
+    
+                            <div class="form-row">
+                              <div class="form-group col-md-6">
+                                <label for="channel">Camera Channel</label>
+                                <select id="channel" class="form-control" name="channel" required>
+                                  <option selected>Choose...</option>
+                                  <option>1</option>
+                                  <option>2</option>
+                                  <option>3</option>
+                                  <option>4</option>
+                                  <option>5</option>
+                                  <option>6</option>
+                                  <option>7</option>
+                                  <option>8</option>
+                                  <option>9</option>
+                                  <option>10</option>
+                                  <option>11</option>
+                                  <option>12</option>
+                                  <option>13</option>
+                                  <option>14</option>
+                                  <option>15</option>
+                                  <option>16</option>
+                                </select>
+                              </div>
+                              <div class="form-group col-md-6">
+                                <label for="stream">Select Stream</label>
+                                <select id="stream" class="form-control" name="stream" required>
+                                  <option selected>Choose ..</option>
+                                  <option>1</option>
+                                  <option>2</option>
+                                </select>
+                              </div>
+                            </div>
+    
+    
+                            <div class="modal-footer">
+                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                              <button type="submit" id="send_cmd" class="btn btn-primary">View</button>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                    </form>
+            `;
+            tableBody.appendChild(row);
+          }
+        }
+        prevButton.addEventListener("click", () => {
+          console.log('flow is previous');
+    
+          if (page_count > 1) {
+            page_count = page_count - 1;
+            getData(page_count)
+          }
+          if (page_count === 1) {
+            prevButton.disabled = true
+          }
+        });
+        getData(1)
+        window.addEventListener("load", () => {
+          if (page_count === 1) {
+            prevButton.disabled = true
+          }
+    
+        });
+    
+      </script>
+<!-- <script>
+  var repo; var repo1;
+  var row; var row1;
+
+  var table_body = document.querySelector('#table_body'); //selecting the body of the table
+  var table = document.querySelector("#table_id");
+  var length = table.rows.length;
+
+  
+  function jsonreqre(){
+    //creating XMLHttpRequest object.  - XMLHttpRequest is used to send ajax request to the server.
+   const jsqre = new XMLHttpRequest();
+
+   //opening the object and specifing request type, url, and whether synchronous(flase) request or asynchronous(true)
+   jsqre.open('GET', '/viewalertjsonreU/', true);
+
+    //when the request gets loaded.
+   jsqre.onload = function(){
+   repo1 = JSON.parse(this.responseText);
+   //console.log(repo1);
+
+        row1 =   `<tr class="text-center table_row table-danger">
+                  <td class="td">${repo1.Panel_id}</td>
+                  <td class="td">${repo1.site_name}</td>
+                  <td class="td">${repo1.alert_name}</td>
+                  <td class="td">${repo1.alert_gen_DandT}</td>
+                  <td class="td">${repo1.alert_rec_DandT}</td>
+                  <td class="td">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" data-toggle="modal" data-target="#closealertmodal" class="btn btn-warning btn-sm btn-circle" style="border-radius:5px;"><i class="fa fa-times-circle"></i></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/del-customer/{{i.id}}"><button type="button" class="btn btn-dark btn-sm btn-circle"  style="border-radius:5px;"><i class="fa fa-camera"></i></button></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/close-alert/${repo1.CUSTID_alert}"><button type="button"  class="btn btn-primary btn-sm btn-circle" style="border-radius:5px;"><i class="fa fa-exclamation-circle"></i></button></a></td>
+                  </tr>`;
+                  
+                 //table_body.innerHTML = row + row1;     
+                 //console.log(row1); 
+        
+       var panel_id = document.getElementById("table_id").rows[1].cells[0].innerHTML;
+       var alert_name = document.getElementById("table_id").rows[1].cells[2].innerHTML;
+       var gen_time = document.getElementById("table_id").rows[1].cells[3].innerHTML;
+
+       if(panel_id==repo1.Panel_id && alert_name==repo1.alert_name && gen_time==repo1.alert_gen_DandT){
+        return false;
+       }else{
+             audio = new Audio("{% static 'audio/Beep.mp3' %}");
+             audio.addEventListener('ended', function() {
+             this.currentTime = 0;
+             this.load();
+             this.play();
+             }, false);
+             audio.load();
+             audio.play();          
+             var r = window.confirm("You have Received a New Alert!");
+          if(r==true){
+            audio.pause() 
+            window.location.reload();
+             
+         }
+
+       }
+        
+
+   }
+    //Finally you have to send the request.
+    jsqre.send();
+   
+  }
+
+ 
+//  setInterval(jsonreqre,1000);
+
+//   function server_8_zone(){
+    //creating XMLHttpRequest object.  - XMLHttpRequest is used to send ajax request to the server.
+//   const s8 = new XMLHttpRequest();
+
+   //opening the object and specifing request type, url, and whether synchronous(flase) request or asynchronous(true)
+//   s8.open('GET', '/start-server/', true);
+
+    //when the request gets loaded.
+//   s8.onload = function(){
+//   var repos8 = JSON.parse(this.responseText);
+                  
+//   }
+    //Finally you have to send the request.
+//    s8.send();
+   
+//  }
+//window.addEventListener('DOMContentLoaded', () => {
+//    server_8_zone();
+//});
+//setInterval(server_8_zone,1000);
+
+</script> -->
+                    
+<script>
+  var message_ele = document.getElementById("alertbox");
+
+  setTimeout(function(){ 
+     message_ele.style.display = "none"; 
+  }, 3000);
+</script>  
+<script>
+function filterSites() {
+  // Get input element and filter value
+  var input = document.getElementById('siteFilter');
+  var filter = input.value.toUpperCase();
+
+  // Get table rows
+  var table = document.querySelector('.table');
+  var tr = table.getElementsByTagName('tr');
+
+  // Loop through all table rows
+  for (var i = 0; i < tr.length; i++) {
+    var found = false;
+    // Loop through all table columns in each row
+    for (var j = 0; j < tr[i].getElementsByTagName('td').length; j++) {
+      var td = tr[i].getElementsByTagName('td')[j];
+      if (td) {
+        var txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+          found = true;
+        }
+      }
+    }
+    // Display or hide row based on filter
+    if (filter === '') {
+        tr[i].style.display = ''; // Display all rows if filter is empty
+      } else if (found) {
+        tr[0].style.display = ''; // Display row if found
+      } else {
+        tr[i].style.display = 'none'; // Hide row if not found
+      }
+     
+    }
+  }
+    // Event listener to detect changes in the input field
+    document.getElementById('siteFilter').addEventListener('input', function() {
+    filterSites(); // Call the filter function on input change
+  });
+</script>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+
+</body>
+</html>
+
