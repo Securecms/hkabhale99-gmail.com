@@ -156,13 +156,13 @@
 
 {% for z in zones %}
 
-{% if z.Panel_id == site.Panel_ID and z.Zone_no <= 16 %}
+{% if z.Panel_id == site.Panel_ID and z.Zone_no <= site.No_of_zones|default:16 %}
 
 <div 
 id="{{site.Panel_ID}}_zone_{{z.Zone_no}}"
 class="zone-circle {{z.status}}">
 
-{{z.Zone_no}}
+{{z.Zone_no}} 
 
 </div>
 

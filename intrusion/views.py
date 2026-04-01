@@ -18,6 +18,7 @@ import csv
 from django.core.paginator import Paginator
 from django.forms.models import model_to_dict
 from intrusion.models import zone_status, RASS_zone_8
+from django.utils import timezone
 # Create your views here.
      
 
@@ -1243,6 +1244,8 @@ def UDash (request):                                                            
 def zonestatus (request):
     if request.session.get('role') == 'Aadmin':
         all_sites = models.sites.objects.all()
+        for site in all_sites:
+            site.No_of_zones = int(site.No_of_zones) if site.No_of_zones else 16
         all_zones = models.zone_status.objects.all()
 
         context = {
@@ -2374,12 +2377,14 @@ def addsite (request):
                     polic_no =request.POST['local_no']
                     sec_no =request.POST['sec_no']
                     alert_no =request.POST['alert_no']
+                    no_of_zones =request.POST['no_of_zones']
                     # sms_alerts =request.POST['sms_alerts']
                     print("sms alertsttstst ", request.POST.get('sms_alerts'))
                     sms_alerts =request.POST['sms_alerts'] == "on"
                     cust_name= models.customer_info.objects.filter(Customer_id=cust_id).values_list('Customer_name')
-                    ad_site_obj = models.sites(ADMID=adm_id,ADM_NAME=adm_name,CUSTID=cust_id,CUST_NAME=cust_name,Phase=phase,Site_Type=site_type,Bank_NBFC_Name=b_name,Site_Name=site_name,ATMID_1=a_id_1,ATMID_2=a_id_2,ATMID_3=a_id_3,ATMID_4=a_id_4,Site_State=site_state,Site_City=site_city,Site_Address=site_address,Site_installation_date=install_date,Site_image_date=site_image_date,Site_live_date=live_date,Router_Model=router_model,Router_IP=router_ip,Router_SIM_Company=router_sim_comp,Router_SIM_No=router_sim_no,Router_Mobile_No=router_sim_m_no,Panel_Model=panel_model,Panel_ID=panel_id,Panel_IP=panel_ip,Panel_S_No=panel_s_no,Panel_Board_No=panel_board_no,Panel_Rabbo_No=panel_rabbo_no,Panel_Dialer_No=panel_dialer_no,Dialer_SIM_Company=dialer_sim_comp,Dialer_SIM_No=dialer_sim_no,Dialer_Mobile_No=dialer_sim_m_no,DVR_Brand=dvr_brand,DVR_Model=dvr_model,DVR_IP=dvr_ip,DVR_username=dvr_username,DVR_password=dvr_password,Surveillance_no=sur_no,BM_no=bm_no,Local_Police_Station_no=polic_no,Guard_no=sec_no,Alert_no=alert_no,Sms_alerts=sms_alerts)
+                    ad_site_obj = models.sites(ADMID=adm_id,ADM_NAME=adm_name,CUSTID=cust_id,CUST_NAME=cust_name,Phase=phase,Site_Type=site_type,Bank_NBFC_Name=b_name,Site_Name=site_name,ATMID_1=a_id_1,ATMID_2=a_id_2,ATMID_3=a_id_3,ATMID_4=a_id_4,Site_State=site_state,Site_City=site_city,Site_Address=site_address,Site_installation_date=install_date,Site_image_date=site_image_date,Site_live_date=live_date,Router_Model=router_model,Router_IP=router_ip,Router_SIM_Company=router_sim_comp,Router_SIM_No=router_sim_no,Router_Mobile_No=router_sim_m_no,Panel_Model=panel_model,Panel_ID=panel_id,Panel_IP=panel_ip,Panel_S_No=panel_s_no,Panel_Board_No=panel_board_no,Panel_Rabbo_No=panel_rabbo_no,Panel_Dialer_No=panel_dialer_no,Dialer_SIM_Company=dialer_sim_comp,Dialer_SIM_No=dialer_sim_no,Dialer_Mobile_No=dialer_sim_m_no,DVR_Brand=dvr_brand,DVR_Model=dvr_model,DVR_IP=dvr_ip,DVR_username=dvr_username,DVR_password=dvr_password,Surveillance_no=sur_no,BM_no=bm_no,Local_Police_Station_no=polic_no,Guard_no=sec_no,Alert_no=alert_no,No_of_zones=no_of_zones,Sms_alerts=sms_alerts)
                     ad_site_obj.save()
+                    create_missing_zones(ad_site_obj)
                     
 
                 if request.session.get('role') == 'Aadmin':
@@ -2468,16 +2473,39 @@ def updtsite (request, id):                                                     
         print("sms alert noo ", request.POST.get('alert_no'))
         alert_no =request.POST['alert_no']
         sms_alerts =request.POST['sms_alerts'] == "on"
+        no_of_zones = request.POST['no_of_zones']
         # sms_alerts = True if request.POST.get('sms_alerts') else False
-        updt_site_obj = models.sites.objects.filter(id=id).update(ADMID=adm_id,ADM_NAME=adm_name,CUSTID=cust_id,CUST_NAME=cust_name,Phase=phase,Site_Type=site_type,Bank_NBFC_Name=b_name,Site_Name=site_name,ATMID_1=a_id_1,ATMID_2=a_id_2,ATMID_3=a_id_3,ATMID_4=a_id_4,Site_State=site_state,Site_City=site_city,Site_Address=site_address,Site_installation_date=install_date,Site_image_date=site_image_date,Site_live_date=live_date,Router_Model=router_model,Router_IP=router_ip,Router_SIM_Company=router_sim_comp,Router_SIM_No=router_sim_no,Router_Mobile_No=router_sim_m_no,Panel_Model=panel_model,Panel_ID=panel_id,Panel_IP=panel_ip,Panel_S_No=panel_s_no,Panel_Board_No=panel_board_no,Panel_Rabbo_No=panel_rabbo_no,Panel_Dialer_No=panel_dialer_no,Dialer_SIM_Company=dialer_sim_comp,Dialer_SIM_No=dialer_sim_no,Dialer_Mobile_No=dialer_sim_m_no,DVR_Brand=dvr_brand,DVR_Model=dvr_model,DVR_IP=dvr_ip,DVR_username=dvr_username,DVR_password=dvr_password,Surveillance_no=sur_no,BM_no=bm_no,Local_Police_Station_no=polic_no,Guard_no=sec_no,Alert_no=alert_no,Sms_alerts=sms_alerts)
+        updt_site_obj = models.sites.objects.filter(id=id).update(ADMID=adm_id,ADM_NAME=adm_name,CUSTID=cust_id,CUST_NAME=cust_name,Phase=phase,Site_Type=site_type,Bank_NBFC_Name=b_name,Site_Name=site_name,ATMID_1=a_id_1,ATMID_2=a_id_2,ATMID_3=a_id_3,ATMID_4=a_id_4,Site_State=site_state,Site_City=site_city,Site_Address=site_address,Site_installation_date=install_date,Site_image_date=site_image_date,Site_live_date=live_date,Router_Model=router_model,Router_IP=router_ip,Router_SIM_Company=router_sim_comp,Router_SIM_No=router_sim_no,Router_Mobile_No=router_sim_m_no,Panel_Model=panel_model,Panel_ID=panel_id,Panel_IP=panel_ip,Panel_S_No=panel_s_no,Panel_Board_No=panel_board_no,Panel_Rabbo_No=panel_rabbo_no,Panel_Dialer_No=panel_dialer_no,Dialer_SIM_Company=dialer_sim_comp,Dialer_SIM_No=dialer_sim_no,Dialer_Mobile_No=dialer_sim_m_no,DVR_Brand=dvr_brand,DVR_Model=dvr_model,DVR_IP=dvr_ip,DVR_username=dvr_username,DVR_password=dvr_password,Surveillance_no=sur_no,BM_no=bm_no,Local_Police_Station_no=polic_no,Guard_no=sec_no,Alert_no=alert_no,No_of_zones=no_of_zones,Sms_alerts=sms_alerts)
+        site_obj = models.sites.objects.get(id=id)
+        create_missing_zones(site_obj)
     if request.session.get('role') == 'Aadmin':
         return redirect ('/sites/')
     else:
         return render (request, 'error.html')
 
 
+def create_missing_zones(site):
+    total_zones = int(site.No_of_zones) if site.No_of_zones else 16  # fallback
 
+    for zone in range(1, total_zones + 1):
+        zone_status.objects.get_or_create(
+            Panel_id=site.Panel_ID,
+            Zone_no=zone,
+            defaults={
+                "status": "disabled",
+                "updated_at": timezone.now()
+            }
+        )
 
+    # also ensure periarmed zone exists
+    zone_status.objects.get_or_create(
+        Panel_id=site.Panel_ID,
+        Zone_no=1000,
+        defaults={
+            "status": "disabled",
+            "updated_at": timezone.now()
+        }
+    )
 
 def dltsite (request, id):                                                                               # def to delete data of the site from the database.
     del_site_obj = models.sites.objects.get(id=id)

@@ -113,6 +113,7 @@ class sites (models.Model):
     Guard_no = models.CharField(max_length=50, null=True)
     Alert_no = models.CharField(max_length=50, null=True)
     Sms_alerts = models.BooleanField(default=False)
+    No_of_zones = models.CharField(max_length=50, null=True)
     
 
 
